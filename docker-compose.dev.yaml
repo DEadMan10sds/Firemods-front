@@ -1,0 +1,13 @@
+services:
+  firemods-dev:
+    container_name: firemods_front
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5180:5173"
+    volumes:
+      - .:/app
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    command: npm run dev
